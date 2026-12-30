@@ -1,6 +1,7 @@
 package org.example.controller;
 
 import org.telegram.telegrambots.bots.TelegramLongPollingBot;
+import org.telegram.telegrambots.meta.api.methods.send.SendDocument;
 import org.telegram.telegrambots.meta.api.methods.send.SendMessage;
 import org.telegram.telegrambots.meta.api.objects.CallbackQuery;
 import org.telegram.telegrambots.meta.api.objects.Message;
@@ -28,19 +29,38 @@ public class MyBot extends TelegramLongPollingBot {
             CallbackQuery callbackQuery = update.getCallbackQuery();
             String callBack = callbackQuery.getData();
             System.out.println(callbackQuery.getData());
-            SendMessage sendMessage = mainController.callbackHandler(callBack, callbackQuery.getFrom().getId());
-            send(sendMessage);
+
+            if (callBack.equals("check_callback")){
+                SendDocument sendDocument = mainController.createPdf(callbackQuery.getFrom().getId());
+                send(sendDocument);
+
+            }else {
+                SendMessage sendMessage = mainController.callbackHandler(callBack, callbackQuery.getFrom().getId());
+                send(sendMessage);
+            }
+
         }
     }
 
 
-    public void send(SendMessage sendMessage){
+    public void send(Object message ){
         try {
-            execute(sendMessage);
+
+            if (message instanceof SendMessage sendMessage){
+                execute(sendMessage);
+            } else if (message instanceof SendDocument sendDocument) {
+                execute(sendDocument);
+            }
+
         } catch (TelegramApiException e) {
             e.printStackTrace();
         }
     }
+
+
+
+
+
 
 
 

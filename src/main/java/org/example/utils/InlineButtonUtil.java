@@ -57,7 +57,7 @@ public class InlineButtonUtil  {
     }
 
     public static InlineKeyboardMarkup chekButton() {
-        InlineKeyboardButton button=InlineButtonUtil.button("Chek", "chek_callback", ":dart:");
+        InlineKeyboardButton button=InlineButtonUtil.button("Check", "check_callback", ":dart:");
         List<InlineKeyboardButton> row = InlineButtonUtil.row(button);
         return InlineButtonUtil.keyboard(InlineButtonUtil.rowList(row));
     }
